@@ -2,14 +2,16 @@
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        CloudPlan cp = new CloudPlan("id", "2", 200, 30, true, 50, 40, 2);
+        System.out.println(cp.monthlyCharge(1));
+
+        VideoPlan vp = new VideoPlan("vid", "1", 200, 15, true);
+        vp.pause(17, 20);
+        System.out.println(vp.monthlyCharge(2));
+
+        MusicPlan mp = new MusicPlan("music", "1", 200, 5, true, 20);
+        System.out.println(mp.monthlyCharge(3));
+
     }
 }
