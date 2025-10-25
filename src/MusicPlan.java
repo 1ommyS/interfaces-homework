@@ -13,9 +13,9 @@ public class MusicPlan extends Subscription implements Billable, TrialSupport {
     @Override
     public float monthlyCharge(int subStatusUpdateDate, int forMonth) {
 
-        if (active && !isInTrial(subStatusUpdateDate)) {
-            return (subStatusUpdateDate - (startDate + trialDays)) * (monthlyPrice / Subscription.daysInMonth(forMonth));
-        }
+        int totalDaysDiscountInc = (subStatusUpdateDate - (startDate + trialDays));
+        float dailyCost = (monthlyPrice / Subscription.daysInMonth(forMonth));
+        if (active && !isInTrial(subStatusUpdateDate)) return totalDaysDiscountInc * dailyCost;
 
         return 0;
     }

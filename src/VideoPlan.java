@@ -17,13 +17,13 @@ public class VideoPlan extends Subscription implements Billable, Pausable, Shara
     public float monthlyCharge(int subStatusUpdateDate, int forMonth) {
         int pausedDaysCount = 0;
 
-        for (int i = 0; pauses[i] != null; i++) {
-            pausedDaysCount = pausedDaysCount + pauses[i].getEnd() - pauses[i].getStart();
+        for (int i = 0; i < pauses.length; i++) {
+            if (pauses[i] != null) pausedDaysCount = pausedDaysCount + pauses[i].getEnd() - pauses[i].getStart();
         }
 
-        if (active && (pausedDaysCount < subStatusUpdateDate - startDate)) {
-            return (subStatusUpdateDate - (startDate + pausedDaysCount)) * (monthlyPrice / Subscription.daysInMonth(forMonth));
-        }
+        int totalDaysDiscountInc = (subStatusUpdateDate - (startDate + pausedDaysCount));
+        float dailyCost = (monthlyPrice / Subscription.daysInMonth(forMonth));
+        if (active && (pausedDaysCount < subStatusUpdateDate - startDate)) return totalDaysDiscountInc * dailyCost;
 
         return 0;
     }
@@ -31,7 +31,7 @@ public class VideoPlan extends Subscription implements Billable, Pausable, Shara
     @Override
     public void pause(int from, int to) {
         if (pauses[pauses.length - 1] == null) {
-            for (int i = 0; i < pauses.length; i++)  {
+            for (int i = 0; i < pauses.length; i++) {
                 if (pauses[i] == null) {
                     pauses[i] = new PauseWindow(from, to);
                     break;
@@ -60,7 +60,7 @@ public class VideoPlan extends Subscription implements Billable, Pausable, Shara
     @Override
     public void addMember(String userId) {
         if (members[members.length - 1] == null) {
-            for (int i = 0; i < members.length; i++)  {
+            for (int i = 0; i < members.length; i++) {
                 if (members[i] == null) {
                     members[i] = userId;
                     break;
